@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kana & Numbers Reference</title>
+  
+  <!-- Apple Web App (PWA) Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kana Ref">
+  <meta name="theme-color" content="#fff0f5">
+
+  <!-- Inline SVG App Icon (Sakura Pink with 'あ') -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23ffb7c5'/><text x='50%25' y='54%25' font-family='sans-serif' font-size='100' font-weight='bold' fill='%234a2e35' text-anchor='middle' dominant-baseline='middle'>あ</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ffb7c5'/><text x='50%25' y='54%25' font-family='sans-serif' font-size='60' font-weight='bold' fill='%234a2e35' text-anchor='middle' dominant-baseline='middle'>あ</text></svg>">
+
+  <style>
+    :root {
+      --bg-color: #fff0f5;
+      --surface-color: #ffffff;
+      --card-bg: #f8f9fa;
+      --card-border: #ffdae0;
+      --text-color: #4a2e35;
+      --muted-text: #7f6b70;
+      --accent-color: #ff69b4;
+      --accent-soft: #ffb7c5;
+      --toggle-active: #2ecc71;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: env(safe-area-inset-top, 15px) 15px env(safe-area-inset-bottom, 25px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    header {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 12px;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--text-color);
+    }
+
+    .audio-btn {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 20px;
+      border: none;
+      background-color: #e74c3c;
+      color: white;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .audio-btn.active {
+      background-color: var(--toggle-active);
+    }
+
+    .tab-bar {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 2px solid var(--accent-soft);
+      border-radius: 10px;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(255, 105, 180, 0.3);
+    }
+
+    main {
+      width: 100%;
+      max-width: 800px;
+      background-color: var(--surface-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(255, 105, 180, 0.15);
+      border: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    .chart-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-color);
+      margin: 20px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--bg-color);
+    }
+
+    .chart-section-title:first-of-type {
+      margin-top: 4px;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .chart-cell {
+      background: #fffafc;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    .chart-cell:active {
+      background-color: var(--accent-soft);
+      transform: scale(0.95);
+    }
+
+    .chart-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .c-kana {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-color);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .c-romaji {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted-text);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Numbers Table */
+    .num-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .num-table th, .num-table td {
+      border: 1px solid var(--card-border);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .num-table th {
+      background-color: var(--accent-color);
+      color: white;
+      font-weight: 700;
+    }
+
+    .num-table tr:nth-child(even) {
+      background-color: #fffafc;
+    }
+
+    .num-clickable {
+      cursor: pointer;
+    }
+
+    .num-clickable:active {
+      background-color: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌸 Kana & Numbers</h1>
+    <button id="audio-toggle" class="audio-btn active" onclick="toggleAudio()">Sound: ON</button>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('hiragana-tab', this)">Hiragana</button>
+    <button class="tab-btn" onclick="switchTab('katakana-tab', this)">Katakana</button>
+    <button class="tab-btn" onclick="switchTab('numbers-tab', this)">Numbers</button>
+  </nav>
+
+  <main>
+    <p class="hint">Tap any tile to hear its Japanese pronunciation.</p>
+
+    <!-- Hiragana Tab -->
+    <section id="hiragana-tab">
+      <div class="chart-section-title">Gojuon (Basic Sounds)</div>
+      <div class="chart-grid" id="hiragana-grid"></div>
+
+      <div class="chart-section-title">Dakuten (Voiced Sounds ゛)</div>
+      <div class="chart-grid" id="hiragana-dakuten-grid"></div>
+
+      <div class="chart-section-title">Handakuten (Semi-Voiced Sounds ゜)</div>
+      <div class="chart-grid" id="hiragana-handakuten-grid"></div>
+    </section>
+
+    <!-- Katakana Tab -->
+    <section id="katakana-tab" style="display: none;">
+      <div class="chart-section-title">Gojuon (Basic Sounds)</div>
+      <div class="chart-grid" id="katakana-grid"></div>
+
+      <div class="chart-section-title">Dakuten (Voiced Sounds ゛)</div>
+      <div class="chart-grid" id="katakana-dakuten-grid"></div>
+
+      <div class="chart-section-title">Handakuten (Semi-Voiced Sounds ゜)</div>
+      <div class="chart-grid" id="katakana-handakuten-grid"></div>
+    </section>
+
+    <!-- Numbers Tab -->
+    <section id="numbers-tab" style="display: none;">
+      <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--muted-text); text-align: center;">
+        Japanese numbers combine building blocks: <b>11</b> is 十一 (10 + 1: <i>juu-ichi</i>), <b>20</b> is 二十 (2 × 10: <i>ni-juu</i>). Tap a Kanji cell to hear it spoken.
+      </p>
+      <table class="num-table">
+        <thead>
+          <tr>
+            <th>Digit</th>
+            <th>Kanji</th>
+            <th>Romaji</th>
+            <th>Digit</th>
+            <th>Kanji</th>
+            <th>Romaji</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td class="num-clickable" onclick="speakKana('いち')">一</td><td>ichi</td>
+            <td>10</td><td class="num-clickable" onclick="speakKana('じゅう')">十</td><td>juu</td>
+          </tr>
+          <tr>
+            <td>2</td><td class="num-clickable" onclick="speakKana('に')">二</td><td>ni</td>
+            <td>20</td><td class="num-clickable" onclick="speakKana('にじゅう')">二十</td><td>ni-juu</td>
+          </tr>
+          <tr>
+            <td>3</td><td class="num-clickable" onclick="speakKana('さん')">三</td><td>san</td>
+            <td>30</td><td class="num-clickable" onclick="speakKana('さんじゅう')">三十</td><td>san-juu</td>
+          </tr>
+          <tr>
+            <td>4</td><td class="num-clickable" onclick="speakKana('よん')">四</td><td>yon / shi</td>
+            <td>40</td><td class="num-clickable" onclick="speakKana('よんじゅう')">四十</td><td>yon-juu</td>
+          </tr>
+          <tr>
+            <td>5</td><td class="num-clickable" onclick="speakKana('ご')">五</td><td>go</td>
+            <td>50</td><td class="num-clickable" onclick="speakKana('ごじゅう')">五十</td><td>go-juu</td>
+          </tr>
+          <tr>
+            <td>6</td><td class="num-clickable" onclick="speakKana('ろく')">六</td><td>roku</td>
+            <td>60</td><td class="num-clickable" onclick="speakKana('ろくじゅう')">六十</td><td>roku-juu</td>
+          </tr>
+          <tr>
+            <td>7</td><td class="num-clickable" onclick="speakKana('なな')">七</td><td>nana / shichi</td>
+            <td>70</td><td class="num-clickable" onclick="speakKana('ななじゅう')">七十</td><td>nana-juu</td>
+          </tr>
+          <tr>
+            <td>8</td><td class="num-clickable" onclick="speakKana('はち')">八</td><td>hachi</td>
+            <td>80</td><td class="num-clickable" onclick="speakKana('はちじゅう')">八十</td><td>hachi-juu</td>
+          </tr>
+          <tr>
+            <td>9</td><td class="num-clickable" onclick="speakKana('きゅう')">九</td><td>kyuu / ku</td>
+            <td>90</td><td class="num-clickable" onclick="speakKana('きゅうじゅう')">九十</td><td>kyuu-juu</td>
+          </tr>
+          <tr>
+            <td>10</td><td class="num-clickable" onclick="speakKana('じゅう')">十</td><td>juu</td>
+            <td>100</td><td class="num-clickable" onclick="speakKana('ひゃく')">百</td><td>hyaku</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const hiraganaChart = [
+      {k:'あ',r:'a'},{k:'い',r:'i'},{k:'う',r:'u'},{k:'え',r:'e'},{k:'お',r:'o'},
+      {k:'か',r:'ka'},{k:'き',r:'ki'},{k:'く',r:'ku'},{k:'け',r:'ke'},{k:'こ',r:'ko'},
+      {k:'さ',r:'sa'},{k:'し',r:'shi'},{k:'す',r:'su'},{k:'せ',r:'se'},{k:'そ',r:'so'},
+      {k:'た',r:'ta'},{k:'ち',r:'chi'},{k:'つ',r:'tsu'},{k:'て',r:'te'},{k:'と',r:'to'},
+      {k:'な',r:'na'},{k:'に',r:'ni'},{k:'ぬ',r:'nu'},{k:'ね',r:'ne'},{k:'の',r:'no'},
+      {k:'は',r:'ha'},{k:'ひ',r:'hi'},{k:'ふ',r:'fu'},{k:'へ',r:'he'},{k:'ほ',r:'ho'},
+      {k:'ま',r:'ma'},{k:'み',r:'mi'},{k:'む',r:'mu'},{k:'め',r:'me'},{k:'も',r:'mo'},
+      {k:'や',r:'ya'},{k:'',r:''},{k:'ゆ',r:'yu'},{k:'',r:''},{k:'よ',r:'yo'},
+      {k:'ら',r:'ra'},{k:'り',r:'ri'},{k:'る',r:'ru'},{k:'れ',r:'re'},{k:'ろ',r:'ro'},
+      {k:'わ',r:'wa'},{k:'',r:''},{k:'',r:''},{k:'',r:''},{k:'を',r:'wo'},
+      {k:'ん',r:'n'},{k:'',r:''},{k:'',r:''},{k:'',r:''},{k:'',r:''}
+    ];
+
+    const hiraganaDakuten = [
+      {k:'が',r:'ga'},{k:'ぎ',r:'gi'},{k:'ぐ',r:'gu'},{k:'げ',r:'ge'},{k:'ご',r:'go'},
+      {k:'ざ',r:'za'},{k:'じ',r:'ji'},{k:'ず',r:'zu'},{k:'ぜ',r:'ze'},{k:'ぞ',r:'zo'},
+      {k:'だ',r:'da'},{k:'ぢ',r:'ji'},{k:'づ',r:'zu'},{k:'で',r:'de'},{k:'ど',r:'do'},
+      {k:'ば',r:'ba'},{k:'び',r:'bi'},{k:'ぶ',r:'bu'},{k:'べ',r:'be'},{k:'ぼ',r:'bo'}
+    ];
+
+    const hiraganaHandakuten = [
+      {k:'ぱ',r:'pa'},{k:'ぴ',r:'pi'},{k:'ぷ',r:'pu'},{k:'ぺ',r:'pe'},{k:'ぽ',r:'po'}
+    ];
+
+    const katakanaChart = [
+      {k:'ア',r:'a'},{k:'イ',r:'i'},{k:'ウ',r:'u'},{k:'エ',r:'e'},{k:'オ',r:'o'},
+      {k:'カ',r:'ka'},{k:'キ',r:'ki'},{k:'ク',r:'ku'},{k:'ケ',r:'ke'},{k:'コ',r:'ko'},
+      {k:'サ',r:'sa'},{k:'シ',r:'shi'},{k:'ス',r:'su'},{k:'セ',r:'se'},{k:'ソ',r:'so'},
+      {k:'タ',r:'ta'},{k:'チ',r:'chi'},{k:'ツ',r:'tsu'},{k:'テ',r:'te'},{k:'ト',r:'to'},
+      {k:'ナ',r:'na'},{k:'ニ',r:'ni'},{k:'ヌ',r:'nu'},{k:'ネ',r:'ne'},{k:'ノ',r:'no'},
+      {k:'ハ',r:'ha'},{k:'ヒ',r:'hi'},{k:'フ',r:'fu'},{k:'ヘ',r:'he'},{k:'ホ',r:'ho'},
+      {k:'マ',r:'ma'},{k:'ミ',r:'mi'},{k:'ム',r:'mu'},{k:'メ',r:'me'},{k:'モ',r:'mo'},
+      {k:'ヤ',r:'ya'},{k:'',r:''},{k:'ユ',r:'yu'},{k:'',r:''},{k:'ヨ',r:'yo'},
+      {k:'ラ',r:'ra'},{k:'リ',r:'ri'},{k:'ル',r:'ru'},{k:'レ',r:'re'},{k:'ロ',r:'ro'},
+      {k:'ワ',r:'wa'},{k:'',r:''},{k:'',r:''},{k:'',r:''},{k:'ヲ',r:'wo'},
+      {k:'ン',r:'n'},{k:'',r:''},{k:'',r:''},{k:'',r:''},{k:'',r:''}
+    ];
+
+    const katakanaDakuten = [
+      {k:'ガ',r:'ga'},{k:'ギ',r:'gi'},{k:'グ',r:'gu'},{k:'ゲ',r:'ge'},{k:'ゴ',r:'go'},
+      {k:'ザ',r:'za'},{k:'ジ',r:'ji'},{k:'ズ',r:'zu'},{k:'ゼ',r:'ze'},{k:'ゾ',r:'zo'},
+      {k:'ダ',r:'da'},{k:'ヂ',r:'ji'},{k:'ヅ',r:'zu'},{k:'デ',r:'de'},{k:'ド',r:'do'},
+      {k:'バ',r:'ba'},{k:'ビ',r:'bi'},{k:'ブ',r:'bu'},{k:'ベ',r:'be'},{k:'ボ',r:'bo'}
+    ];
+
+    const katakanaHandakuten = [
+      {k:'パ',r:'pa'},{k:'ピ',r:'pi'},{k:'プ',r:'pu'},{k:'ペ',r:'pe'},{k:'ポ',r:'po'}
+    ];
+
+    let soundEnabled = true;
+
+    function speakKana(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('audio-toggle');
+      if (soundEnabled) {
+        btn.textContent = 'Sound: ON';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = 'Sound: OFF';
+        btn.classList.remove('active');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.getElementById('hiragana-tab').style.display = 'none';
+      document.getElementById('katakana-tab').style.display = 'none';
+      document.getElementById('numbers-tab').style.display = 'none';
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById(tabId).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    function populateChartGrid(gridId, chartData) {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = '';
+      chartData.forEach(item => {
+        const cell = document.createElement('div');
+        if (item.k) {
+          cell.className = 'chart-cell';
+          cell.innerHTML = `<span class="c-kana">${item.k}</span><span class="c-romaji">${item.r}</span>`;
+          cell.onclick = () => speakKana(item.k);
+        } else {
+          cell.className = 'chart-cell empty';
+        }
+        grid.appendChild(cell);
+      });
+    }
+
+    window.onload = function() {
+      populateChartGrid('hiragana-grid', hiraganaChart);
+      populateChartGrid('hiragana-dakuten-grid', hiraganaDakuten);
+      populateChartGrid('hiragana-handakuten-grid', hiraganaHandakuten);
+
+      populateChartGrid('katakana-grid', katakanaChart);
+      populateChartGrid('katakana-dakuten-grid', katakanaDakuten);
+      populateChartGrid('katakana-handakuten-grid', katakanaHandakuten);
+    };
+  </script>
+</body>
+</html>
